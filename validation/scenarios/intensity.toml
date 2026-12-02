@@ -1,0 +1,39 @@
+[[samples]]
+name = "intensity"
+input_dir = "."
+[samples.scans]
+"10:0" = "10_0.txt"
+"12:0" = "12_0.txt"
+"14:0" = "14_0.txt"
+"14:1" = "14_1.txt"
+"16:0" = "16_0.txt"
+"16:1" = "16_1.txt"
+"18:0" = "18_0.txt"
+"18:1" = "18_1.txt"
+[isotope]
+model = "product_ion"
+cross_scan = false
+[[internal_standards]]
+name = "tripalmitin"
+tag = "48:0"
+fa = "16:0"
+amount = 15
+[blank]
+input_dir = "blank"
+mode = "intensity"
+[[exclusions]]
+fa = "16:0"
+mz_min = 824.0
+mz_max = 828.0
+[quantification]
+method = "li2014"
+exclude_tags = ["30:0"]
+[response_factors]
+"10:0" = 0.39
+"12:0" = 0.39
+"14:0" = 1.86
+"14:1" = 1.86
+"16:0" = 4.31
+"16:1" = 1.36
+"18:0" = 8.29
+"18:1" = 4.89

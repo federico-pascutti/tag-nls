@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.pytest_cache/
+results*/
+.Rhistory
+.RData
+# never commit raw instrument data
+*.raw
+*.Raw
+*.mzML
+data/
+.venv/
+venv/
+resultados*/
+*.Rproj.user/
