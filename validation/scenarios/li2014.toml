@@ -1,0 +1,46 @@
+[[samples]]
+name = "li2014"
+input_dir = "."
+mass_mg = 10.0
+[samples.scans]
+"10:0" = "10_0.txt"
+"12:0" = "12_0.txt"
+"14:0" = "14_0.txt"
+"14:1" = "14_1.txt"
+"16:0" = "16_0.txt"
+"16:1" = "16_1.txt"
+"18:0" = "18_0.txt"
+"18:1" = "18_1.txt"
+[samples.standard_scans]
+"17:1" = "17_1.txt"
+[isotope]
+model = "product_ion"
+cross_scan = true
+[[internal_standards]]
+name = "tri17:1"
+tag = "51:3"
+fa = "17:1"
+amount = 5.0
+unit = "nmol"
+[blank]
+input_dir = "blank"
+mode = "normalized"
+[[exclusions]]
+fa = "16:0"
+mz_min = 824.0
+mz_max = 828.0
+[quantification]
+method = "li2014"
+exclude_tags = ["30:0"]
+[response_factors]
+"10:0" = 0.39
+"12:0" = 0.39
+"14:0" = 1.86
+"14:1" = 1.86
+"16:0" = 4.31
+"16:1" = 1.36
+"18:0" = 8.29
+"18:1" = 4.89
+[tag_response_factors]
+"52:2" = 1.2
+"46:0" = 0.9

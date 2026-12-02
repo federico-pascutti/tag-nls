@@ -1,0 +1,104 @@
+# tagnls configuration for the synthetic example: NNLS deconvolution.
+# Run:  tagnls run examples/synthetic/config.toml -o results/
+# config_unique_fa.toml: simpler settings, for comparison.
+
+[[samples]]
+name = "synthetic"
+input_dir = "."
+mass_mg = 10.0              # optional: adds amount per mg of sample
+
+# Explicit FA -> file mapping, used to build TAG species. One file per scan.
+# (Each [[samples]] block can list its own; here both samples use the same names.)
+[samples.scans]
+"10:0" = "10_0.txt"
+"12:0" = "12_0.txt"
+"14:0" = "14_0.txt"
+"14:1" = "14_1.txt"
+"16:0" = "16_0.txt"
+"16:1" = "16_1.txt"
+"18:0" = "18_0.txt"
+"18:1" = "18_1.txt"
+
+# Scans used only to read internal standards (not to build species).
+[samples.standard_scans]
+"17:1" = "17_1.txt"         # NL 285, tri17:1
+
+[[samples]]
+name = "treated"
+input_dir = "treated"
+mass_mg = 10.0
+[samples.scans]
+"10:0" = "10_0.txt"
+"12:0" = "12_0.txt"
+"14:0" = "14_0.txt"
+"14:1" = "14_1.txt"
+"16:0" = "16_0.txt"
+"16:1" = "16_1.txt"
+"18:0" = "18_0.txt"
+"18:1" = "18_1.txt"
+[samples.standard_scans]
+"17:1" = "17_1.txt"
+
+[database]
+# Leave `path` empty to generate the TAG table from formulas.
+min_acyl_carbons = 30
+max_acyl_carbons = 66
+max_unsaturation = 12
+
+[matching]
+tolerance_da = 0.6          # unit-resolution QqQ
+min_intensity = 1000        # absolute counts (instrument dependent)
+min_rel_intensity = 0.01    # fraction of the most intense TAG in the scan
+
+[isotope]
+model = "product_ion"       # "product_ion" (Li 2014) | "fixed" (m2_factor) | "none"
+cross_scan = true           # neutral-fragment M+2 between scans of FA differing by one C=C
+
+# Internal standard, located by its TAG name (m/z computed) in its own scan.
+[[internal_standards]]
+name = "tri17:1"
+tag = "51:3"
+fa = "17:1"
+amount = 5.0
+unit = "nmol"
+n_chains = 3
+applies_to = ["*"]
+
+# Blank run (internal standard only), subtracted TAG x FA after IS normalisation.
+# Uses the same file names as the sample unless [blank.scans] lists others.
+[blank]
+input_dir = "blank"
+mode = "normalized"         # "normalized" (blank has the IS) | "intensity"
+
+# The synthetic runs also carry tripalmitin and tricaprin (for config_unique_fa.toml);
+# keep them out of the species list here.
+[[exclusions]]
+fa = "16:0"
+mz_min = 824.0
+mz_max = 828.0
+
+[quantification]
+method = "nnls"             # "li2014" | "unique_fa" | "nnls"
+exclude_tags = ["30:0"]
+
+# AF_FA: response correction per FA (GC / NL).
+[response_factors]
+"10:0" = 0.39
+"12:0" = 0.39
+"14:0" = 1.86
+"14:1" = 1.86
+"16:0" = 4.31
+"16:1" = 1.36
+"18:0" = 8.29
+"18:1" = 4.89
+
+# AF_TAG: response correction per TAG mass, from synthetic TAG standards
+# measured on the same instrument. Not available here: every TAG gets 1.
+# [tag_response_factors]
+# "52:2" = 1.25
+
+[plots]
+enabled = true
+formats = ["png", "svg"]    # also "pdf"
+min_pct = 1.0               # species under this in every sample are pooled as "Other"
+reference = "synthetic"     # sample used as denominator in the log2-change heatmap
